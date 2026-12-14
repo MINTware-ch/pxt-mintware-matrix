@@ -4,7 +4,7 @@ Show pictures, shapes and scrolling text on a WS2812B LED panel (8x8, 16x16, 8x3
 
 * Coordinates start at the **top left**: `x` counts to the right, `y` counts down, both from 0.
 * Drawing blocks (`plot`, `fill`, `clear`, `draw line`, `draw rectangle`) change the picture in memory. **`show matrix`** sends it to the panel.
-* `show picture`, `show pattern`, `show character` and `scroll text` show their result at once.
+* `show picture`, `show pattern` (8x8, 16x16 or 32x8), `show character` and `scroll text` show their result at once.
 
 ## Wiring
 

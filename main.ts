@@ -610,17 +610,7 @@ namespace mintwareMatrix {
         patternColor = color
     }
 
-    /**
-     * Show your own picture. Click the dots to draw it. The panel is cleared first and updated at once.
-     * The color comes from "set pattern color". On bigger panels the picture is enlarged and centered.
-     * @param pattern the picture drawn in the editor
-     */
-    //% blockId=mintwarematrix_showpattern
-    //% block="show pattern"
-    //% imageLiteral=1 imageLiteralColumns=8 imageLiteralRows=8
-    //% help=github:mintware-matrix/docs/show-pattern
-    //% group="Pictures" weight=90
-    export function showPattern(pattern: string): void {
+    function showPatternText(pattern: string): void {
         const rows: string[] = []
         let line = ""
         for (let i = 0; i < pattern.length; i++) {
@@ -640,6 +630,48 @@ namespace mintwareMatrix {
         clear()
         drawBitmap(rows, patternColor)
         show()
+    }
+
+    /**
+     * Show your own 8x8 picture. Click the dots to draw it. The panel is cleared first and updated at once.
+     * The color comes from "set pattern color". On bigger panels the picture is enlarged and centered.
+     * @param pattern the picture drawn in the editor
+     */
+    //% blockId=mintwarematrix_showpattern
+    //% block="show pattern 8x8"
+    //% imageLiteral=1 imageLiteralColumns=8 imageLiteralRows=8
+    //% help=github:mintware-matrix/docs/show-pattern
+    //% group="Pictures" weight=90
+    export function showPattern(pattern: string): void {
+        showPatternText(pattern)
+    }
+
+    /**
+     * Show your own 16x16 picture for a 16x16 panel. Click the dots to draw it.
+     * The panel is cleared first and updated at once. The color comes from "set pattern color".
+     * @param pattern the picture drawn in the editor
+     */
+    //% blockId=mintwarematrix_showpattern16
+    //% block="show pattern 16x16"
+    //% imageLiteral=1 imageLiteralColumns=16 imageLiteralRows=16
+    //% help=github:mintware-matrix/docs/show-pattern-16x16
+    //% group="Pictures" weight=89
+    export function showPattern16(pattern: string): void {
+        showPatternText(pattern)
+    }
+
+    /**
+     * Show your own picture for an 8x32 panel (32 columns wide, 8 rows high). Click the dots to draw it.
+     * The panel is cleared first and updated at once. The color comes from "set pattern color".
+     * @param pattern the picture drawn in the editor
+     */
+    //% blockId=mintwarematrix_showpattern32
+    //% block="show pattern 32x8"
+    //% imageLiteral=1 imageLiteralColumns=32 imageLiteralRows=8
+    //% help=github:mintware-matrix/docs/show-pattern-32x8
+    //% group="Pictures" weight=88
+    export function showPattern32(pattern: string): void {
+        showPatternText(pattern)
     }
 
     /**
