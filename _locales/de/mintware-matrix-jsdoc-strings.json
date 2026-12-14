@@ -51,6 +51,10 @@
     "mintwareMatrix.rgb|param|red": "Rotanteil von 0 bis 255, z.B. 255",
     "mintwareMatrix.rgb|param|green": "Grünanteil von 0 bis 255, z.B. 0",
     "mintwareMatrix.rgb|param|blue": "Blauanteil von 0 bis 255, z.B. 128",
+    "mintwareMatrix.hsl": "Mischt eine Farbe aus Farbton, Sättigung und Helligkeit. Farbton 0 ist Rot, 120 Grün, 240 Blau.",
+    "mintwareMatrix.hsl|param|hue": "Farbton von 0 bis 360, z.B. 0",
+    "mintwareMatrix.hsl|param|saturation": "Farbstärke von 0 bis 99, z.B. 99",
+    "mintwareMatrix.hsl|param|luminosity": "Helligkeit von 0 bis 99, z.B. 50",
     "mintwareMatrix.setPatternColor": "Legt die Farbe fest, die «Muster anzeigen» verwendet. Standard ist Rot.",
     "mintwareMatrix.setPatternColor|param|color": "Farbe des Musters"
 }

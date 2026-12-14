@@ -25,6 +25,7 @@
         "docs/show-char.md",
         "docs/scroll-text.md",
         "docs/rgb.md",
+        "docs/hsl.md",
         "_locales/de/mintware-matrix-strings.json",
         "_locales/de/mintware-matrix-jsdoc-strings.json",
         "_locales/fr/mintware-matrix-strings.json",

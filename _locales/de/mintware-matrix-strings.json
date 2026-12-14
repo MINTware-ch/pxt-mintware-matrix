@@ -19,6 +19,7 @@
     "mintwareMatrix.showChar|block": "Zeichen anzeigen %text Farbe %color",
     "mintwareMatrix.scrollText|block": "Text scrollen %text Farbe %color Tempo %speed ms",
     "mintwareMatrix.rgb|block": "rot %red grün %green blau %blue",
+    "mintwareMatrix.hsl|block": "Farbton %hue Sättigung %saturation Helligkeit %luminosity",
     "MintMatrixLayout.RowsZigzag|block": "Zeilen im Zickzack",
     "MintMatrixLayout.RowsStraight|block": "Zeilen gerade",
     "MintMatrixLayout.ColumnsZigzag|block": "Spalten im Zickzack",

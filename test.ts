@@ -61,3 +61,5 @@ mintwareMatrix.showPattern32(`
 . . . . . . # . . . . . . . # . . . . . . . # . . . . . . . # .
 . . . . . . . # . . . . . . . # . . . . . . . # . . . . . . . #
 `)
+mintwareMatrix.fill(mintwareMatrix.hsl(120, 99, 20))
+mintwareMatrix.show()

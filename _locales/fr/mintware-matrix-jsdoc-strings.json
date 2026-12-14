@@ -51,6 +51,10 @@
     "mintwareMatrix.rgb|param|red": "quantité de rouge de 0 à 255, p. ex. 255",
     "mintwareMatrix.rgb|param|green": "quantité de vert de 0 à 255, p. ex. 0",
     "mintwareMatrix.rgb|param|blue": "quantité de bleu de 0 à 255, p. ex. 128",
+    "mintwareMatrix.hsl": "Mélange une couleur à partir de la teinte, de la saturation et de la luminosité. Teinte 0 = rouge, 120 = vert, 240 = bleu.",
+    "mintwareMatrix.hsl|param|hue": "teinte de 0 à 360, p. ex. 0",
+    "mintwareMatrix.hsl|param|saturation": "intensité de la couleur de 0 à 99, p. ex. 99",
+    "mintwareMatrix.hsl|param|luminosity": "luminosité de 0 à 99, p. ex. 50",
     "mintwareMatrix.setPatternColor": "Définit la couleur utilisée par « afficher le motif ». Par défaut : rouge.",
     "mintwareMatrix.setPatternColor|param|color": "couleur du motif"
 }

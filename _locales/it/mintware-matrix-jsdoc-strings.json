@@ -51,6 +51,10 @@
     "mintwareMatrix.rgb|param|red": "quantità di rosso da 0 a 255, ad es. 255",
     "mintwareMatrix.rgb|param|green": "quantità di verde da 0 a 255, ad es. 0",
     "mintwareMatrix.rgb|param|blue": "quantità di blu da 0 a 255, ad es. 128",
+    "mintwareMatrix.hsl": "Mescola un colore da tonalità, saturazione e luminosità. Tonalità 0 = rosso, 120 = verde, 240 = blu.",
+    "mintwareMatrix.hsl|param|hue": "tonalità da 0 a 360, ad es. 0",
+    "mintwareMatrix.hsl|param|saturation": "intensità del colore da 0 a 99, ad es. 99",
+    "mintwareMatrix.hsl|param|luminosity": "luminosità da 0 a 99, ad es. 50",
     "mintwareMatrix.setPatternColor": "Imposta il colore usato da «mostra schema». Predefinito: rosso.",
     "mintwareMatrix.setPatternColor|param|color": "colore dello schema"
 }

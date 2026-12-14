@@ -754,4 +754,53 @@ namespace mintwareMatrix {
     export function rgb(red: number, green: number, blue: number): number {
         return neopixel.rgb(Math.constrain(red, 0, 255), Math.constrain(green, 0, 255), Math.constrain(blue, 0, 255))
     }
+
+    /**
+     * Mix a color from hue, saturation and luminosity. Hue 0 is red, 120 green, 240 blue.
+     * @param hue color tone from 0 to 360, eg: 0
+     * @param saturation color strength from 0 to 99, eg: 99
+     * @param luminosity lightness from 0 to 99, eg: 50
+     */
+    //% blockId=mintwarematrix_hsl
+    //% block="hue %hue saturation %saturation luminosity %luminosity"
+    //% hue.min=0 hue.max=360 hue.defl=0
+    //% saturation.min=0 saturation.max=99 saturation.defl=99
+    //% luminosity.min=0 luminosity.max=99 luminosity.defl=50
+    //% help=github:mintware-matrix/docs/hsl
+    //% group="Draw" weight=45
+    export function hsl(hue: number, saturation: number, luminosity: number): number {
+        let h = Math.constrain(Math.round(hue), 0, 360) % 360
+        const s = Math.constrain(saturation, 0, 99)
+        const l = Math.constrain(luminosity, 0, 99)
+        // chroma, largest color part (0 to 255)
+        const c = Math.idiv(((100 - Math.abs(2 * l - 100)) * s * 256), 10000)
+        const sector = Math.idiv(h, 60)
+        const rest = Math.idiv((h - sector * 60) * 256, 60)
+        const temp = Math.abs((((sector % 2) * 256) + rest) % 512 - 256)
+        const x = Math.idiv(c * (256 - temp), 256)
+        let r1 = 0
+        let g1 = 0
+        let b1 = 0
+        if (sector == 0) {
+            r1 = c
+            g1 = x
+        } else if (sector == 1) {
+            r1 = x
+            g1 = c
+        } else if (sector == 2) {
+            g1 = c
+            b1 = x
+        } else if (sector == 3) {
+            g1 = x
+            b1 = c
+        } else if (sector == 4) {
+            r1 = x
+            b1 = c
+        } else {
+            r1 = c
+            b1 = x
+        }
+        const m = Math.idiv(Math.idiv(l * 2 * 256, 100) - c, 2)
+        return rgb(r1 + m, g1 + m, b1 + m)
+    }
 }
