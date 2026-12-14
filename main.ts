@@ -23,6 +23,18 @@ enum MintMatrixPin {
 }
 
 /**
+ * Supported panel sizes (width x height in LEDs).
+ */
+enum MintMatrixSize {
+    //% block="8x8"
+    Size8x8,
+    //% block="16x16"
+    Size16x16,
+    //% block="32x8"
+    Size32x8
+}
+
+/**
  * How the LEDs of the panel are wired. Pixel 0 is always the top left corner.
  */
 enum MintMatrixLayout {
@@ -395,25 +407,31 @@ namespace mintwareMatrix {
     }
 
     /**
-     * Set up the LED panel: pin, size and wiring. If you skip this block, an 8 x 8 panel
+     * Set up the LED panel: pin, size and wiring. If you skip this block, an 8x8 panel
      * on P0 with zigzag rows is used.
      * @param pin pin the panel data input (DIN) is connected to
-     * @param width number of LEDs in a row, eg: 8
-     * @param height number of LEDs in a column, eg: 8
+     * @param size panel size: 8x8, 16x16 or 32x8 (32 columns wide, 8 rows high)
      * @param layout how the LED chain runs over the panel
      */
     //% blockId=mintwarematrix_setup
-    //% block="set up matrix at pin %pin width %width height %height layout %layout"
+    //% block="set up matrix at pin %pin size %size layout %layout"
     //% pin.defl=MintMatrixPin.P0
-    //% width.min=1 width.max=64 width.defl=8
-    //% height.min=1 height.max=64 height.defl=8
+    //% size.defl=MintMatrixSize.Size8x8
     //% layout.defl=MintMatrixLayout.RowsZigzag
     //% help=github:mintware-matrix/docs/setup
     //% group="Setup" weight=100
-    export function setup(pin: MintMatrixPin, width: number, height: number, layout: MintMatrixLayout): void {
+    export function setup(pin: MintMatrixPin, size: MintMatrixSize, layout: MintMatrixLayout): void {
         pinSetting = pin
-        gridWidth = Math.constrain(width, 1, MAX_SIZE)
-        gridHeight = Math.constrain(height, 1, MAX_SIZE)
+        if (size == MintMatrixSize.Size16x16) {
+            gridWidth = 16
+            gridHeight = 16
+        } else if (size == MintMatrixSize.Size32x8) {
+            gridWidth = 32
+            gridHeight = 8
+        } else {
+            gridWidth = 8
+            gridHeight = 8
+        }
         layoutSetting = layout
         rebuild()
     }

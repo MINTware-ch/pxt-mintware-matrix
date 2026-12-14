@@ -1,6 +1,6 @@
 {
     "name": "mintware-matrix",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "MintWare Matrix: show pictures, shapes and scrolling text on WS2812B LED panels (8x8, 16x16, 8x32) with micro:bit",
     "dependencies": {
         "core": "*",

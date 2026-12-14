@@ -4,7 +4,7 @@
     "{id:group}Draw": "Zeichnen",
     "{id:group}Pictures": "Bilder",
     "{id:group}Text": "Text",
-    "mintwareMatrix.setup|block": "Matrix einrichten an Pin %pin Breite %width Höhe %height Anordnung %layout",
+    "mintwareMatrix.setup|block": "Matrix einrichten an Pin %pin Grösse %size Anordnung %layout",
     "mintwareMatrix.setBrightness|block": "Matrix-Helligkeit setzen %level",
     "mintwareMatrix.clear|block": "Matrix löschen",
     "mintwareMatrix.fill|block": "Matrix füllen mit %color",

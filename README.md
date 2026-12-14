@@ -21,7 +21,7 @@ Show pictures, shapes and scrolling text on a WS2812B LED panel (8x8, 16x16, 8x3
 ## Set up
 
 ```blocks
-mintwareMatrix.setup(MintMatrixPin.P0, 8, 8, MintMatrixLayout.RowsZigzag)
+mintwareMatrix.setup(MintMatrixPin.P0, MintMatrixSize.Size8x8, MintMatrixLayout.RowsZigzag)
 mintwareMatrix.setBrightness(20)
 ```
 
