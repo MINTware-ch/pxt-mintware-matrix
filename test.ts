@@ -1,0 +1,34 @@
+mintwareMatrix.setup(MintMatrixPin.P0, 8, 8, MintMatrixLayout.RowsZigzag)
+mintwareMatrix.setup(MintMatrixPin.P1, 16, 16, MintMatrixLayout.ColumnsZigzag)
+mintwareMatrix.setup(MintMatrixPin.P2, 32, 8, MintMatrixLayout.ColumnsStraight)
+mintwareMatrix.setup(MintMatrixPin.P0, 8, 8, MintMatrixLayout.RowsStraight)
+mintwareMatrix.setBrightness(20)
+mintwareMatrix.clear()
+mintwareMatrix.fill(neopixel.colors(NeoPixelColors.Blue))
+mintwareMatrix.plot(0, 0, neopixel.colors(NeoPixelColors.Red))
+mintwareMatrix.drawLine(0, 0, 7, 7, mintwareMatrix.rgb(255, 0, 128))
+mintwareMatrix.drawRect(1, 1, 4, 4, neopixel.colors(NeoPixelColors.Green), false)
+mintwareMatrix.drawRect(2, 2, 2, 2, neopixel.colors(NeoPixelColors.Yellow), true)
+mintwareMatrix.show()
+mintwareMatrix.showPicture(MintMatrixPicture.Heart, neopixel.colors(NeoPixelColors.Red))
+mintwareMatrix.showPicture(MintMatrixPicture.Smiley, neopixel.colors(NeoPixelColors.Yellow))
+mintwareMatrix.showPicture(MintMatrixPicture.Sad, neopixel.colors(NeoPixelColors.Blue))
+mintwareMatrix.showPicture(MintMatrixPicture.Star, neopixel.colors(NeoPixelColors.Orange))
+mintwareMatrix.showPicture(MintMatrixPicture.Check, neopixel.colors(NeoPixelColors.Green))
+mintwareMatrix.showPicture(MintMatrixPicture.Cross, neopixel.colors(NeoPixelColors.Red))
+mintwareMatrix.showPicture(MintMatrixPicture.ArrowUp, neopixel.colors(NeoPixelColors.White))
+mintwareMatrix.showPicture(MintMatrixPicture.ArrowDown, neopixel.colors(NeoPixelColors.White))
+mintwareMatrix.showPicture(MintMatrixPicture.ArrowLeft, neopixel.colors(NeoPixelColors.White))
+mintwareMatrix.showPicture(MintMatrixPicture.ArrowRight, neopixel.colors(NeoPixelColors.White))
+mintwareMatrix.showPattern(`
+. . . # # . . .
+. . # . . # . .
+. # . . . . # .
+# . . . . . . #
+# . . . . . . #
+. # . . . . # .
+. . # . . # . .
+. . . # # . . .
+`, neopixel.colors(NeoPixelColors.Purple))
+mintwareMatrix.showChar("A", neopixel.colors(NeoPixelColors.Red))
+mintwareMatrix.scrollText("Hallo 123", neopixel.colors(NeoPixelColors.Green), 80)
