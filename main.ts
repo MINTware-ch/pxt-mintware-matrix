@@ -49,6 +49,16 @@ enum MintMatrixLayout {
 }
 
 /**
+ * Direction in which a bar grows.
+ */
+enum MintBarDirection {
+    //% block="left to right"
+    LeftToRight,
+    //% block="bottom to top"
+    BottomToTop
+}
+
+/**
  * Ready-made 8 x 8 pictures.
  */
 enum MintMatrixPicture {
@@ -79,7 +89,7 @@ enum MintMatrixPicture {
  * Needs its own 5 V power supply. Connect the grounds of panel and micro:bit.
  */
 //% color="#1A8A87" icon="" block="MintWare Matrix"
-//% groups='["Setup", "Draw", "Pictures", "Text"]'
+//% groups='["Setup", "Draw", "Pictures", "Bars", "Text"]'
 namespace mintwareMatrix {
     const MAX_SIZE = 64
     const FONT_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ .-!?:"
@@ -137,6 +147,8 @@ namespace mintwareMatrix {
     let layoutSetting = MintMatrixLayout.RowsZigzag
     let brightness = 20
     let patternColor = 0xFF0000
+    let barDirection = MintBarDirection.LeftToRight
+    let barLevel = 0
 
     function toPin(pin: MintMatrixPin): DigitalPin {
         switch (pin) {
@@ -433,6 +445,7 @@ namespace mintwareMatrix {
             gridHeight = 8
         }
         layoutSetting = layout
+        barLevel = 0
         rebuild()
     }
 
@@ -802,5 +815,121 @@ namespace mintwareMatrix {
         }
         const m = Math.idiv(Math.idiv(l * 2 * 256, 100) - c, 2)
         return rgb(r1 + m, g1 + m, b1 + m)
+    }
+
+    // Number of bar segments: one per column (left to right) or one per row (bottom to top).
+    function barSegments(): number {
+        if (barDirection == MintBarDirection.LeftToRight) {
+            return gridWidth
+        }
+        return gridHeight
+    }
+
+    // Traffic light colors by position: up to 80% green, up to 90% orange, above red.
+    function barSegmentColor(index: number, segments: number): number {
+        const percent = Math.idiv((index + 1) * 100, segments)
+        if (percent <= 80) {
+            return 0x00FF00
+        }
+        if (percent <= 90) {
+            return 0xFF8000
+        }
+        return 0xFF0000
+    }
+
+    function drawBar(level: number, traffic: boolean, color: number): void {
+        const segments = barSegments()
+        clear()
+        for (let i = 0; i < level; i++) {
+            let c = color
+            if (traffic) {
+                c = barSegmentColor(i, segments)
+            }
+            if (barDirection == MintBarDirection.LeftToRight) {
+                for (let y = 0; y < gridHeight; y++) {
+                    putPixel(i, y, c)
+                }
+            } else {
+                for (let x = 0; x < gridWidth; x++) {
+                    putPixel(x, gridHeight - 1 - i, c)
+                }
+            }
+        }
+        show()
+    }
+
+    function runBar(value: number, speed: number, traffic: boolean, color: number): void {
+        ensureReady()
+        const segments = barSegments()
+        const v = Math.constrain(value, 0, 1023)
+        const target = Math.constrain(Math.idiv(v * segments * 2 + 1023, 2046), 0, segments)
+        const pause = Math.constrain(speed, 0, 2000)
+        if (barLevel > segments) {
+            barLevel = segments
+        }
+        if (pause == 0 || barLevel == target) {
+            barLevel = target
+            drawBar(barLevel, traffic, color)
+            return
+        }
+        while (barLevel != target) {
+            if (barLevel < target) {
+                barLevel += 1
+            } else {
+                barLevel -= 1
+            }
+            drawBar(barLevel, traffic, color)
+            if (barLevel != target) {
+                basic.pause(pause)
+            }
+        }
+    }
+
+    /**
+     * Choose the direction in which bars grow. Default is left to right.
+     * @param direction direction of the bar
+     */
+    //% blockId=mintwarematrix_setbardirection
+    //% block="set bar direction %direction"
+    //% direction.defl=MintBarDirection.LeftToRight
+    //% help=github:mintware-matrix/docs/set-bar-direction
+    //% group="Bars" weight=100
+    export function setBarDirection(direction: MintBarDirection): void {
+        barDirection = direction
+        barLevel = 0
+    }
+
+    /**
+     * Show a signal as a bar with traffic light colors: up to 80% green, 80 to 90% orange, above 90% red.
+     * The bar fills the whole panel across its length. It moves to the new value one step at a time.
+     * @param value signal value from 0 to 1023, eg: 512
+     * @param speed pause in milliseconds per step, 0 jumps at once, eg: 50
+     */
+    //% blockId=mintwarematrix_showbar
+    //% block="show traffic light bar value %value speed %speed ms"
+    //% value.min=0 value.max=1023 value.defl=512
+    //% speed.min=0 speed.max=2000 speed.defl=50
+    //% help=github:mintware-matrix/docs/show-bar
+    //% group="Bars" weight=90
+    export function showBar(value: number, speed: number): void {
+        runBar(value, speed, true, 0)
+    }
+
+    /**
+     * Show a signal as a bar in one color you choose.
+     * The bar fills the whole panel across its length. It moves to the new value one step at a time.
+     * @param value signal value from 0 to 1023, eg: 512
+     * @param speed pause in milliseconds per step, 0 jumps at once, eg: 50
+     * @param color color of the bar
+     */
+    //% blockId=mintwarematrix_showbarcolor
+    //% block="show bar value %value speed %speed ms color %color"
+    //% value.min=0 value.max=1023 value.defl=512
+    //% speed.min=0 speed.max=2000 speed.defl=50
+    //% color.shadow=neopixel_colors
+    //% help=github:mintware-matrix/docs/show-bar-color
+    //% group="Bars" weight=80
+    export function showBarColor(value: number, speed: number, color: number): void {
+        runBar(value, speed, false, color)
     }
 }

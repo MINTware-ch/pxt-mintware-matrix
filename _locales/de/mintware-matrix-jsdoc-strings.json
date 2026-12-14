@@ -3,6 +3,7 @@
     "MintMatrixPin": "Pins von MintWare Matrix. Es werden nur Pins ohne Konflikte angeboten.",
     "MintMatrixSize": "Grössen von MintWare Matrix (Breite x Höhe in LEDs)",
     "MintMatrixLayout": "Wie die LEDs des Panels verdrahtet sind. Pixel 0 ist immer die obere linke Ecke.",
+    "MintBarDirection": "Richtung, in die Balken wachsen",
     "MintMatrixPicture": "Fertige 8 x 8 Bilder.",
     "mintwareMatrix.setup": "Richtet das LED-Panel ein: Pin, Grösse und Verdrahtung. Ohne diesen Block gilt ein 8 x 8 Panel an P0 mit Zeilen im Zickzack.",
     "mintwareMatrix.setup|param|pin": "Pin, an dem der Dateneingang (DIN) des Panels hängt",
@@ -55,6 +56,15 @@
     "mintwareMatrix.hsl|param|hue": "Farbton von 0 bis 360, z.B. 0",
     "mintwareMatrix.hsl|param|saturation": "Farbstärke von 0 bis 99, z.B. 99",
     "mintwareMatrix.hsl|param|luminosity": "Helligkeit von 0 bis 99, z.B. 50",
+    "mintwareMatrix.setBarDirection": "Legt fest, in welche Richtung die Balken wachsen. Standard ist von links nach rechts.",
+    "mintwareMatrix.setBarDirection|param|direction": "Richtung des Balkens",
+    "mintwareMatrix.showBar": "Zeigt ein Signal als Balken in Ampelfarben: bis 80 % grün, 80 bis 90 % orange, darüber rot. Der Balken füllt das Panel in der ganzen Breite und fährt Schritt für Schritt auf den neuen Wert.",
+    "mintwareMatrix.showBar|param|value": "Signalwert von 0 bis 1023, z.B. 512",
+    "mintwareMatrix.showBar|param|speed": "Pause pro Schritt in Millisekunden, 0 springt sofort, z.B. 50",
+    "mintwareMatrix.showBarColor": "Zeigt ein Signal als Balken in einer Farbe deiner Wahl. Der Balken fährt Schritt für Schritt auf den neuen Wert.",
+    "mintwareMatrix.showBarColor|param|value": "Signalwert von 0 bis 1023, z.B. 512",
+    "mintwareMatrix.showBarColor|param|speed": "Pause pro Schritt in Millisekunden, 0 springt sofort, z.B. 50",
+    "mintwareMatrix.showBarColor|param|color": "Farbe des Balkens",
     "mintwareMatrix.setPatternColor": "Legt die Farbe fest, die «Muster anzeigen» verwendet. Standard ist Rot.",
     "mintwareMatrix.setPatternColor|param|color": "Farbe des Musters"
 }

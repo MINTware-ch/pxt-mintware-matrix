@@ -3,6 +3,7 @@
     "MintMatrixPin": "Pin di MintWare Matrix. Vengono offerti solo pin senza conflitti.",
     "MintMatrixSize": "Dimensioni di MintWare Matrix (larghezza x altezza in LED)",
     "MintMatrixLayout": "Come sono cablati i LED del pannello. Il pixel 0 è sempre l'angolo in alto a sinistra.",
+    "MintBarDirection": "Direzione in cui crescono le barre",
     "MintMatrixPicture": "Immagini 8 x 8 già pronte.",
     "mintwareMatrix.setup": "Imposta il pannello LED: pin, dimensione e cablaggio. Senza questo blocco si usa un pannello 8 x 8 su P0 con righe a zigzag.",
     "mintwareMatrix.setup|param|pin": "pin a cui è collegato l'ingresso dati (DIN) del pannello",
@@ -55,6 +56,15 @@
     "mintwareMatrix.hsl|param|hue": "tonalità da 0 a 360, ad es. 0",
     "mintwareMatrix.hsl|param|saturation": "intensità del colore da 0 a 99, ad es. 99",
     "mintwareMatrix.hsl|param|luminosity": "luminosità da 0 a 99, ad es. 50",
+    "mintwareMatrix.setBarDirection": "Imposta la direzione in cui crescono le barre. Predefinito: da sinistra a destra.",
+    "mintwareMatrix.setBarDirection|param|direction": "direzione della barra",
+    "mintwareMatrix.showBar": "Mostra un segnale come barra con i colori del semaforo: fino all'80 % verde, dall'80 al 90 % arancione, sopra rosso. La barra riempie tutto il pannello e si sposta passo dopo passo al nuovo valore.",
+    "mintwareMatrix.showBar|param|value": "valore del segnale da 0 a 1023, ad es. 512",
+    "mintwareMatrix.showBar|param|speed": "pausa in millisecondi per passo, 0 salta subito, ad es. 50",
+    "mintwareMatrix.showBarColor": "Mostra un segnale come barra nel colore che scegli. La barra si sposta passo dopo passo al nuovo valore.",
+    "mintwareMatrix.showBarColor|param|value": "valore del segnale da 0 a 1023, ad es. 512",
+    "mintwareMatrix.showBarColor|param|speed": "pausa in millisecondi per passo, 0 salta subito, ad es. 50",
+    "mintwareMatrix.showBarColor|param|color": "colore della barra",
     "mintwareMatrix.setPatternColor": "Imposta il colore usato da «mostra schema». Predefinito: rosso.",
     "mintwareMatrix.setPatternColor|param|color": "colore dello schema"
 }
