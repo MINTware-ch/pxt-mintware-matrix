@@ -13,7 +13,7 @@
     "mintwareMatrix.drawRect|block": "tracer un rectangle x %x y %y largeur %width hauteur %height couleur %color rempli %filled",
     "mintwareMatrix.show|block": "afficher la matrice",
     "mintwareMatrix.showPicture|block": "afficher l'image %picture couleur %color",
-    "mintwareMatrix.showPattern|block": "afficher le motif couleur %color",
+    "mintwareMatrix.showPattern|block": "afficher le motif",
     "mintwareMatrix.showChar|block": "afficher le caractère %text couleur %color",
     "mintwareMatrix.scrollText|block": "faire défiler le texte %text couleur %color vitesse %speed ms",
     "mintwareMatrix.rgb|block": "rouge %red vert %green bleu %blue",
@@ -32,5 +32,6 @@
     "MintMatrixPicture.ArrowLeft|block": "flèche vers la gauche",
     "MintMatrixPicture.ArrowRight|block": "flèche vers la droite",
     "mintwareMatrix.showChar|param|text|defl": "A",
-    "mintwareMatrix.scrollText|param|text|defl": "SALUT"
+    "mintwareMatrix.scrollText|param|text|defl": "SALUT",
+    "mintwareMatrix.setPatternColor|block": "définir la couleur du motif %color"
 }

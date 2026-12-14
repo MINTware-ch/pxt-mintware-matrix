@@ -35,9 +35,10 @@ mintwareMatrix.showPicture(MintMatrixPicture.Heart, neopixel.colors(NeoPixelColo
 
 Ready-made pictures: heart, smiley, sad face, star, check mark, cross, four arrows. On bigger panels they are enlarged by a whole factor and centered.
 
-Draw your own with **show pattern**:
+Draw your own with **show pattern**. The color comes from **set pattern color** (default red):
 
 ```blocks
+mintwareMatrix.setPatternColor(neopixel.colors(NeoPixelColors.Purple))
 mintwareMatrix.showPattern(`
 . . . # # . . .
 . . # . . # . .
@@ -47,7 +48,7 @@ mintwareMatrix.showPattern(`
 . # . . . . # .
 . . # . . # . .
 . . . # # . . .
-`, neopixel.colors(NeoPixelColors.Purple))
+`)
 ```
 
 ## Drawing

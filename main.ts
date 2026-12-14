@@ -124,6 +124,7 @@ namespace mintwareMatrix {
     let gridHeight = 8
     let layoutSetting = MintMatrixLayout.RowsZigzag
     let brightness = 20
+    let patternColor = 0xFF0000
 
     function toPin(pin: MintMatrixPin): DigitalPin {
         switch (pin) {
@@ -597,18 +598,29 @@ namespace mintwareMatrix {
     }
 
     /**
+     * Set the color used by "show pattern". Default is red.
+     * @param color color of the pattern
+     */
+    //% blockId=mintwarematrix_setpatterncolor
+    //% block="set pattern color %color"
+    //% color.shadow=neopixel_colors
+    //% help=github:mintware-matrix/docs/set-pattern-color
+    //% group="Pictures" weight=95
+    export function setPatternColor(color: number): void {
+        patternColor = color
+    }
+
+    /**
      * Show your own picture. Click the dots to draw it. The panel is cleared first and updated at once.
-     * On bigger panels the picture is enlarged and centered.
+     * The color comes from "set pattern color". On bigger panels the picture is enlarged and centered.
      * @param pattern the picture drawn in the editor
-     * @param color color of the picture
      */
     //% blockId=mintwarematrix_showpattern
-    //% block="show pattern color %color"
+    //% block="show pattern"
     //% imageLiteral=1 imageLiteralColumns=8 imageLiteralRows=8
-    //% color.shadow=neopixel_colors
     //% help=github:mintware-matrix/docs/show-pattern
     //% group="Pictures" weight=90
-    export function showPattern(pattern: string, color: number): void {
+    export function showPattern(pattern: string): void {
         const rows: string[] = []
         let line = ""
         for (let i = 0; i < pattern.length; i++) {
@@ -626,7 +638,7 @@ namespace mintwareMatrix {
             rows.push(line)
         }
         clear()
-        drawBitmap(rows, color)
+        drawBitmap(rows, patternColor)
         show()
     }
 

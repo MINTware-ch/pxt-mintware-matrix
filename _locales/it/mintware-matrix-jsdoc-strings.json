@@ -36,7 +36,6 @@
     "mintwareMatrix.showPicture|param|color": "colore dell'immagine",
     "mintwareMatrix.showPattern": "Mostra un'immagine tua. Clicca i punti per disegnarla. Il pannello viene prima cancellato e poi aggiornato subito. Sui pannelli più grandi l'immagine viene ingrandita e centrata.",
     "mintwareMatrix.showPattern|param|pattern": "l'immagine disegnata nell'editor",
-    "mintwareMatrix.showPattern|param|color": "colore dell'immagine",
     "mintwareMatrix.showChar": "Mostra una lettera, una cifra o un segno. Si usa solo il primo carattere del testo. Le lettere appaiono maiuscole.",
     "mintwareMatrix.showChar|param|text": "il carattere, ad es. \"A\"",
     "mintwareMatrix.showChar|param|color": "colore del carattere",
@@ -47,5 +46,7 @@
     "mintwareMatrix.rgb": "Mescola un colore da rosso, verde e blu.",
     "mintwareMatrix.rgb|param|red": "quantità di rosso da 0 a 255, ad es. 255",
     "mintwareMatrix.rgb|param|green": "quantità di verde da 0 a 255, ad es. 0",
-    "mintwareMatrix.rgb|param|blue": "quantità di blu da 0 a 255, ad es. 128"
+    "mintwareMatrix.rgb|param|blue": "quantità di blu da 0 a 255, ad es. 128",
+    "mintwareMatrix.setPatternColor": "Imposta il colore usato da «mostra schema». Predefinito: rosso.",
+    "mintwareMatrix.setPatternColor|param|color": "colore dello schema"
 }

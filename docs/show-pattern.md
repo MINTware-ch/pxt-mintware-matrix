@@ -1,6 +1,6 @@
 # show-pattern
 
-Shows a picture you draw yourself: click the dots in the editor. The panel is cleared first and updated at once. In JavaScript, `#` is an LED that is on and `.` is off, one row per line. On a bigger panel the picture is enlarged by a whole factor and centered.
+Show a picture you draw yourself.
 
 ```sig
 mintwareMatrix.showPattern(`
@@ -12,16 +12,17 @@ mintwareMatrix.showPattern(`
 . . # # # # . .
 . . . # # . . .
 . . . . . . . .
-`, neopixel.colors(NeoPixelColors.Red))
+`)
 ```
 
 ## Details
 
-Shows a picture you draw yourself: click the dots in the editor. The panel is cleared first and updated at once. In JavaScript, `#` is an LED that is on and `.` is off, one row per line. On a bigger panel the picture is enlarged by a whole factor and centered.
+Click the dots in the editor to draw your picture. The panel is cleared first and updated at once. The color comes from **set pattern color** (default red). In JavaScript, `#` is an LED that is on and `.` is off, one row per line. On a bigger panel the picture is enlarged by a whole factor and centered.
 
 ## Example
 
 ```blocks
+mintwareMatrix.setPatternColor(neopixel.colors(NeoPixelColors.Yellow))
 mintwareMatrix.showPattern(`
 . . . . . . . .
 . # . . . . # .
@@ -31,12 +32,12 @@ mintwareMatrix.showPattern(`
 . # . . . . # .
 . . # # # # . .
 . . . . . . . .
-`, neopixel.colors(NeoPixelColors.Yellow))
+`)
 ```
 
 ## See also
 
-**show-picture**
+**set-pattern-color**, **show-picture**
 
 ```package
 mintware-matrix=github:MINTware-ch/pxt-mintware-matrix

@@ -13,7 +13,7 @@
     "mintwareMatrix.drawRect|block": "Rechteck zeichnen x %x y %y Breite %width Höhe %height Farbe %color gefüllt %filled",
     "mintwareMatrix.show|block": "Matrix anzeigen",
     "mintwareMatrix.showPicture|block": "Bild anzeigen %picture Farbe %color",
-    "mintwareMatrix.showPattern|block": "Muster anzeigen Farbe %color",
+    "mintwareMatrix.showPattern|block": "Muster anzeigen",
     "mintwareMatrix.showChar|block": "Zeichen anzeigen %text Farbe %color",
     "mintwareMatrix.scrollText|block": "Text scrollen %text Farbe %color Tempo %speed ms",
     "mintwareMatrix.rgb|block": "rot %red grün %green blau %blue",
@@ -32,5 +32,6 @@
     "MintMatrixPicture.ArrowLeft|block": "Pfeil nach links",
     "MintMatrixPicture.ArrowRight|block": "Pfeil nach rechts",
     "mintwareMatrix.showChar|param|text|defl": "A",
-    "mintwareMatrix.scrollText|param|text|defl": "HALLO"
+    "mintwareMatrix.scrollText|param|text|defl": "HALLO",
+    "mintwareMatrix.setPatternColor|block": "Musterfarbe setzen %color"
 }

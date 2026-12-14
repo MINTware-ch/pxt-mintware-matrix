@@ -36,7 +36,6 @@
     "mintwareMatrix.showPicture|param|color": "couleur de l'image",
     "mintwareMatrix.showPattern": "Affiche ta propre image. Clique sur les points pour la dessiner. Le panneau est d'abord effacé puis mis à jour tout de suite. Sur un panneau plus grand, l'image est agrandie et centrée.",
     "mintwareMatrix.showPattern|param|pattern": "l'image dessinée dans l'éditeur",
-    "mintwareMatrix.showPattern|param|color": "couleur de l'image",
     "mintwareMatrix.showChar": "Affiche une lettre, un chiffre ou un signe. Seul le premier caractère du texte est utilisé. Les lettres s'affichent en majuscules.",
     "mintwareMatrix.showChar|param|text": "le caractère, p. ex. \"A\"",
     "mintwareMatrix.showChar|param|color": "couleur du caractère",
@@ -47,5 +46,7 @@
     "mintwareMatrix.rgb": "Mélange une couleur à partir de rouge, vert et bleu.",
     "mintwareMatrix.rgb|param|red": "quantité de rouge de 0 à 255, p. ex. 255",
     "mintwareMatrix.rgb|param|green": "quantité de vert de 0 à 255, p. ex. 0",
-    "mintwareMatrix.rgb|param|blue": "quantité de bleu de 0 à 255, p. ex. 128"
+    "mintwareMatrix.rgb|param|blue": "quantité de bleu de 0 à 255, p. ex. 128",
+    "mintwareMatrix.setPatternColor": "Définit la couleur utilisée par « afficher le motif ». Par défaut : rouge.",
+    "mintwareMatrix.setPatternColor|param|color": "couleur du motif"
 }

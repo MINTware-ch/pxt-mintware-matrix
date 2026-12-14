@@ -20,6 +20,7 @@ mintwareMatrix.showPicture(MintMatrixPicture.ArrowUp, neopixel.colors(NeoPixelCo
 mintwareMatrix.showPicture(MintMatrixPicture.ArrowDown, neopixel.colors(NeoPixelColors.White))
 mintwareMatrix.showPicture(MintMatrixPicture.ArrowLeft, neopixel.colors(NeoPixelColors.White))
 mintwareMatrix.showPicture(MintMatrixPicture.ArrowRight, neopixel.colors(NeoPixelColors.White))
+mintwareMatrix.setPatternColor(neopixel.colors(NeoPixelColors.Purple))
 mintwareMatrix.showPattern(`
 . . . # # . . .
 . . # . . # . .
@@ -29,6 +30,6 @@ mintwareMatrix.showPattern(`
 . # . . . . # .
 . . # . . # . .
 . . . # # . . .
-`, neopixel.colors(NeoPixelColors.Purple))
+`)
 mintwareMatrix.showChar("A", neopixel.colors(NeoPixelColors.Red))
 mintwareMatrix.scrollText("Hallo 123", neopixel.colors(NeoPixelColors.Green), 80)

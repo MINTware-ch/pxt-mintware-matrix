@@ -13,7 +13,7 @@
     "mintwareMatrix.drawRect|block": "disegna rettangolo x %x y %y larghezza %width altezza %height colore %color pieno %filled",
     "mintwareMatrix.show|block": "mostra la matrice",
     "mintwareMatrix.showPicture|block": "mostra immagine %picture colore %color",
-    "mintwareMatrix.showPattern|block": "mostra schema colore %color",
+    "mintwareMatrix.showPattern|block": "mostra schema",
     "mintwareMatrix.showChar|block": "mostra carattere %text colore %color",
     "mintwareMatrix.scrollText|block": "scorri testo %text colore %color velocità %speed ms",
     "mintwareMatrix.rgb|block": "rosso %red verde %green blu %blue",
@@ -32,5 +32,6 @@
     "MintMatrixPicture.ArrowLeft|block": "freccia a sinistra",
     "MintMatrixPicture.ArrowRight|block": "freccia a destra",
     "mintwareMatrix.showChar|param|text|defl": "A",
-    "mintwareMatrix.scrollText|param|text|defl": "CIAO"
+    "mintwareMatrix.scrollText|param|text|defl": "CIAO",
+    "mintwareMatrix.setPatternColor|block": "imposta il colore dello schema %color"
 }

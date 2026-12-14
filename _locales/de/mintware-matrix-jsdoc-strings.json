@@ -36,7 +36,6 @@
     "mintwareMatrix.showPicture|param|color": "Farbe des Bildes",
     "mintwareMatrix.showPattern": "Zeigt ein eigenes Bild. Klicke die Punkte an, um es zu zeichnen. Das Panel wird zuerst gelöscht und sofort aktualisiert. Auf grösseren Panels wird das Bild vergrössert und zentriert.",
     "mintwareMatrix.showPattern|param|pattern": "das im Editor gezeichnete Bild",
-    "mintwareMatrix.showPattern|param|color": "Farbe des Bildes",
     "mintwareMatrix.showChar": "Zeigt einen Buchstaben, eine Ziffer oder ein Zeichen. Es wird nur das erste Zeichen des Textes verwendet. Buchstaben erscheinen als Grossbuchstaben.",
     "mintwareMatrix.showChar|param|text": "das Zeichen, z.B. \"A\"",
     "mintwareMatrix.showChar|param|color": "Farbe des Zeichens",
@@ -47,5 +46,7 @@
     "mintwareMatrix.rgb": "Mischt eine Farbe aus Rot, Grün und Blau.",
     "mintwareMatrix.rgb|param|red": "Rotanteil von 0 bis 255, z.B. 255",
     "mintwareMatrix.rgb|param|green": "Grünanteil von 0 bis 255, z.B. 0",
-    "mintwareMatrix.rgb|param|blue": "Blauanteil von 0 bis 255, z.B. 128"
+    "mintwareMatrix.rgb|param|blue": "Blauanteil von 0 bis 255, z.B. 128",
+    "mintwareMatrix.setPatternColor": "Legt die Farbe fest, die «Muster anzeigen» verwendet. Standard ist Rot.",
+    "mintwareMatrix.setPatternColor|param|color": "Farbe des Musters"
 }
