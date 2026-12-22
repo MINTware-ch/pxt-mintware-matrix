@@ -1,5 +1,5 @@
 /**
- * MintWare Matrix pins. Only pins without conflicts are offered.
+ * MINTware Matrix pins. Only pins without conflicts are offered.
  */
 enum MintMatrixPin {
     //% block="P0"
@@ -88,7 +88,7 @@ enum MintMatrixPicture {
  * Show pictures, shapes and text on a WS2812B LED panel (8x8, 16x16, 8x32 ...).
  * Needs its own 5 V power supply. Connect the grounds of panel and micro:bit.
  */
-//% color="#1A8A87" icon="" block="MintWare Matrix"
+//% color="#1A8A87" icon="" block="MINTware Matrix"
 //% groups='["Setup", "Draw", "Pictures", "Bars", "Text"]'
 namespace mintwareMatrix {
     const MAX_SIZE = 64

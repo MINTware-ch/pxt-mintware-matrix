@@ -13,7 +13,7 @@ Scrolls a text over the panel from right to left. The program waits until the te
 ## Example
 
 ```blocks
-mintwareMatrix.scrollText("HALLO MINTWARE", neopixel.colors(NeoPixelColors.Green), 80)
+mintwareMatrix.scrollText("Hallo MINTware", neopixel.colors(NeoPixelColors.Green), 80)
 ```
 
 ## See also

@@ -1,4 +1,4 @@
-# MintWare Matrix for micro:bit
+# MINTware Matrix for micro:bit
 
 Show pictures, shapes and scrolling text on a WS2812B LED panel (8x8, 16x16, 8x32 and similar) with the micro:bit. Built on the `neopixel` extension, which is loaded automatically.
 

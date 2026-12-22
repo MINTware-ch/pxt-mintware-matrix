@@ -1,7 +1,7 @@
 {
     "mintwareMatrix": "LED-Panel (WS2812B, z.B. 8x8, 16x16, 8x32) mit Bildern, Formen und Lauftext ansteuern. Braucht eine eigene 5-V-Speisung, die Massen von Panel und micro:bit verbinden.",
-    "MintMatrixPin": "Pins von MintWare Matrix. Es werden nur Pins ohne Konflikte angeboten.",
-    "MintMatrixSize": "Grössen von MintWare Matrix (Breite x Höhe in LEDs)",
+    "MintMatrixPin": "Pins von MINTware Matrix. Es werden nur Pins ohne Konflikte angeboten.",
+    "MintMatrixSize": "Grössen von MINTware Matrix (Breite x Höhe in LEDs)",
     "MintMatrixLayout": "Wie die LEDs des Panels verdrahtet sind. Pixel 0 ist immer die obere linke Ecke.",
     "MintBarDirection": "Richtung, in die Balken wachsen",
     "MintMatrixPicture": "Fertige 8 x 8 Bilder.",

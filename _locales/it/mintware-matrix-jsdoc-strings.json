@@ -1,7 +1,7 @@
 {
     "mintwareMatrix": "Comanda un pannello LED (WS2812B, ad es. 8x8, 16x16, 8x32) con immagini, forme e testo scorrevole. Serve un'alimentazione a 5 V propria, collega le masse di pannello e micro:bit.",
-    "MintMatrixPin": "Pin di MintWare Matrix. Vengono offerti solo pin senza conflitti.",
-    "MintMatrixSize": "Dimensioni di MintWare Matrix (larghezza x altezza in LED)",
+    "MintMatrixPin": "Pin di MINTware Matrix. Vengono offerti solo pin senza conflitti.",
+    "MintMatrixSize": "Dimensioni di MINTware Matrix (larghezza x altezza in LED)",
     "MintMatrixLayout": "Come sono cablati i LED del pannello. Il pixel 0 è sempre l'angolo in alto a sinistra.",
     "MintBarDirection": "Direzione in cui crescono le barre",
     "MintMatrixPicture": "Immagini 8 x 8 già pronte.",

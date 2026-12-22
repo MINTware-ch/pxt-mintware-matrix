@@ -1,7 +1,7 @@
 {
     "mintwareMatrix": "Piloter un panneau LED (WS2812B, p. ex. 8x8, 16x16, 8x32) avec des images, des formes et du texte défilant. Il faut sa propre alimentation 5 V, relier les masses du panneau et du micro:bit.",
-    "MintMatrixPin": "Broches de MintWare Matrix. Seules les broches sans conflit sont proposées.",
-    "MintMatrixSize": "Tailles de MintWare Matrix (largeur x hauteur en LED)",
+    "MintMatrixPin": "Broches de MINTware Matrix. Seules les broches sans conflit sont proposées.",
+    "MintMatrixSize": "Tailles de MINTware Matrix (largeur x hauteur en LED)",
     "MintMatrixLayout": "Câblage des LED du panneau. Le pixel 0 est toujours le coin en haut à gauche.",
     "MintBarDirection": "Sens dans lequel les barres grandissent",
     "MintMatrixPicture": "Images 8 x 8 toutes prêtes.",

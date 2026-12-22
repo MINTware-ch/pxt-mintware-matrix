@@ -1,7 +1,7 @@
 {
     "name": "mintware-matrix",
-    "version": "0.5.1",
-    "description": "MintWare Matrix: show pictures, shapes and scrolling text on WS2812B LED panels (8x8, 16x16, 8x32) with micro:bit",
+    "version": "0.5.2",
+    "description": "MINTware Matrix: show pictures, shapes and scrolling text on WS2812B LED panels (8x8, 16x16, 8x32) with micro:bit",
     "dependencies": {
         "core": "*",
         "neopixel": "github:microsoft/pxt-neopixel#v0.7.6"
