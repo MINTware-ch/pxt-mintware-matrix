@@ -92,7 +92,7 @@ enum MintMatrixPicture {
 //% groups='["Setup", "Draw", "Pictures", "Bars", "Text"]'
 namespace mintwareMatrix {
     const MAX_SIZE = 64
-    const FONT_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ .-!?:"
+    const FONT_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ .-!?:,abcdefghijklmnopqrstuvwxyz"
     const FONT_DATA = [
         0x3E, 0x51, 0x49, 0x45, 0x3E, // 0
         0x00, 0x42, 0x7F, 0x40, 0x00, // 1
@@ -135,7 +135,34 @@ namespace mintwareMatrix {
         0x08, 0x08, 0x08, 0x08, 0x08, // -
         0x00, 0x00, 0x5F, 0x00, 0x00, // !
         0x02, 0x01, 0x51, 0x09, 0x06, // ?
-        0x00, 0x36, 0x36, 0x00, 0x00  // :
+        0x00, 0x36, 0x36, 0x00, 0x00, // :
+        0x00, 0x80, 0x60, 0x00, 0x00, // ,
+        0x20, 0x54, 0x54, 0x54, 0x78 // a,
+        0x7F, 0x48, 0x44, 0x44, 0x38 // b,
+        0x38, 0x44, 0x44, 0x44, 0x20 // c,
+        0x38, 0x44, 0x44, 0x48, 0x7F // d,
+        0x38, 0x54, 0x54, 0x54, 0x18 // e,
+        0x08, 0x7E, 0x09, 0x01, 0x02 // f,
+        0x18, 0xA4, 0xA4, 0xA4, 0x7C // g,
+        0x7F, 0x08, 0x04, 0x04, 0x78 // h,
+        0x00, 0x44, 0x7D, 0x40, 0x00 // i,
+        0x40, 0x80, 0x84, 0x7D, 0x00 // j,
+        0x7F, 0x10, 0x28, 0x44, 0x00 // k,
+        0x00, 0x41, 0x7F, 0x40, 0x00 // l,
+        0x7C, 0x04, 0x18, 0x04, 0x78 // m,
+        0x7C, 0x08, 0x04, 0x04, 0x78 // n,
+        0x38, 0x44, 0x44, 0x44, 0x38 // o,
+        0xFC, 0x18, 0x24, 0x24, 0x18 // p,
+        0x18, 0x24, 0x24, 0x18, 0xFC // q,
+        0x7C, 0x08, 0x04, 0x04, 0x08 // r,
+        0x48, 0x54, 0x54, 0x54, 0x20 // s,
+        0x04, 0x3F, 0x44, 0x40, 0x20 // t,
+        0x3C, 0x40, 0x40, 0x20, 0x7C // u,
+        0x1C, 0x20, 0x40, 0x20, 0x1C // v,
+        0x3C, 0x40, 0x30, 0x40, 0x3C // w,
+        0x44, 0x28, 0x10, 0x28, 0x44 // x,
+        0x0C, 0x50, 0x50, 0x50, 0x3C // y,
+        0x44, 0x64, 0x54, 0x4C, 0x44 // z
     ]
 
     let strip: neopixel.Strip = null
@@ -365,7 +392,10 @@ namespace mintwareMatrix {
     }
 
     function glyph(ch: string): number[] {
-        let index = FONT_CHARS.indexOf(ch.toUpperCase())
+        let index = FONT_CHARS.indexOf(ch)
+        if (index < 0) {
+            index = FONT_CHARS.indexOf(ch.toUpperCase())
+        }
         if (index < 0) {
             index = FONT_CHARS.indexOf("?")
         }
@@ -405,11 +435,11 @@ namespace mintwareMatrix {
     }
 
     function drawColumns(cols: number[], offset: number, color: number): void {
-        const top = Math.idiv(gridHeight - 7, 2)
+        const top = Math.idiv(gridHeight - 8, 2)
         for (let i = 0; i < cols.length; i++) {
             const x = offset + i
             if (x >= 0 && x < gridWidth) {
-                for (let bit = 0; bit < 7; bit++) {
+                for (let bit = 0; bit < 8; bit++) {
                     if ((cols[i] >> bit) & 1) {
                         putPixel(x, top + bit, color)
                     }
@@ -707,7 +737,7 @@ namespace mintwareMatrix {
 
     /**
      * Show one letter, digit or sign. Only the first character of the text is used.
-     * Letters are shown as capitals.
+     * Capital and small letters are shown.
      * @param text the character to show, eg: "A"
      * @param color color of the character
      */
@@ -728,7 +758,7 @@ namespace mintwareMatrix {
 
     /**
      * Scroll a text over the panel from right to left. The program waits until the text is gone.
-     * Letters are shown as capitals, umlauts without dots.
+     * Capital and small letters are shown, umlauts without dots.
      * @param text the text to scroll, eg: "HALLO"
      * @param color color of the text
      * @param speed pause between two steps in milliseconds, eg: 80

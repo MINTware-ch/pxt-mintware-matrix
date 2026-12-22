@@ -68,7 +68,7 @@ mintwareMatrix.showChar("A", neopixel.colors(NeoPixelColors.Red))
 mintwareMatrix.scrollText("HALLO", neopixel.colors(NeoPixelColors.Green), 80)
 ```
 
-The 5 x 7 font has A–Z, 0–9, space and `. - ! ? :`. Lower case letters are shown as capitals, umlauts without dots.
+The 5 x 7 font has A–Z, a–z, 0–9, space and `. , - ! ? :`. Umlauts are shown without dots.
 
 ## Use as Extension
 
